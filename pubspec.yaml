@@ -1,0 +1,10 @@
+name: cypher_builder
+description: A Dart library for building Neo4j Cypher queries programmatically.
+version: 0.1.0
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^3.0.0
