@@ -2,9 +2,10 @@ import '../cypher_compilable.dart';
 import '../environment.dart';
 import 'clause.dart';
 import 'return_clause.dart';
+import 'sub_clauses/set_clause.dart';
 import 'with_clause.dart';
 
-typedef SetParam = Object; // [PropertyRef, Expr] | [Variable, Expr] | Map
+export 'sub_clauses/set_clause.dart' show SetParam;
 
 class MergeClause extends Clause {
   final CypherCompilable _pattern;
@@ -48,14 +49,9 @@ class MergeClause extends Clause {
 
   String _buildSetStr(String keyword, List<SetParam> params, CypherEnvironment env) {
     if (params.isEmpty) return '';
-    final parts = params.map((p) {
-      if (p is List && p.length == 2) {
-        final target = (p[0] as CypherCompilable).getCypher(env);
-        final value = (p[1] as CypherCompilable).getCypher(env);
-        return '$target = $value';
-      }
-      return '$p';
-    }).join(', ');
+    final parts = params
+        .map((p) => '${p.$1.getCypher(env)} = ${p.$2.getCypher(env)}')
+        .join(', ');
     return '\n$keyword $parts';
   }
 }

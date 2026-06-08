@@ -8,7 +8,7 @@ void main() {
       final q = MatchClause([Pattern(node: n, options: const NodePatternOptions(labels: ['Movie']))]);
       final result = q.build();
       expect(result.cypher, 'MATCH (this0:Movie)');
-      expect(result.params, isEmpty);
+      expect(result.params, <String, Object?>{});
     });
 
     test('match with where predicate', () {
@@ -137,9 +137,7 @@ void main() {
     test('merge with on create set', () {
       final n = NodeRef();
       final q = MergeClause(Pattern(node: n, options: const NodePatternOptions(labels: ['Movie'])))
-          .onCreateSet([
-        [n.property('title'), Literal('Inception')]
-      ]);
+          .onCreateSet([(n.property('title'), Literal('Inception'))]);
       expect(q.build().cypher, "MERGE (this0:Movie)\nON CREATE SET this0.title = 'Inception'");
     });
   });
